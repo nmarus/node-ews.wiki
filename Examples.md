@@ -84,3 +84,67 @@ var ewsArgs = {
   }
 };
 ```
+
+### Finding Shared Meeting Room Calendar Folder
+
+```js
+const ewsArgs = {
+    'FolderShape': {
+        'BaseShape': 'IdOnly'
+    },
+    'FolderIds':{
+        'DistinguishedFolderId': {
+            'attributes': {
+                'Id': 'calendar'
+            },
+            'Mailbox': {
+                "EmailAddress": { "$value" : 'meeting_room@acme.com' }   
+            }
+        }
+    }
+}
+```
+
+### Get Calendar Events
+
+```js
+const ewsArgs = {
+    'attributes': {
+        'Traversal': 'Shallow'
+    },
+    'ItemShape': {
+        'BaseShape': 'IdOnly',
+        'AdditionalProperties': {	
+            'FieldURI': [
+                { 'attributes': { 'FieldURI': 'folder:DisplayName' }},
+                { 'attributes': { 'FieldURI': 'item:Subject' }},
+                { 'attributes': { 'FieldURI': 'item:Importance' }},
+                { 'attributes': { 'FieldURI': 'item:HasAttachments' }},
+                { 'attributes': { 'FieldURI': 'item:DateTimeSent' }},
+                { 'attributes': { 'FieldURI': 'calendar:Location' }},
+                { 'attributes': { 'FieldURI': 'calendar:Organizer' }},
+                { 'attributes': { 'FieldURI': 'calendar:Start' }},
+                { 'attributes': { 'FieldURI': 'calendar:End' }}
+            ]
+        }
+    },
+    'CalendarView' : {
+        'attributes' : {
+            'MaxEntriesReturned': 10,
+            'StartDate' : "2019-01-01T00:00:00.000Z",
+            'EndDate': "2019-01-21T00:00:00.000Z"
+        },
+
+    },
+    'ParentFolderIds' : {
+        'FolderId': {
+            'attributes': {
+                'Id': id,                // Id that is returned by FindItem
+                'ChangeKey' : changeKey  // ChangeKey that is returned by FindItem
+            }
+        }
+    }
+}
+```
+
+
